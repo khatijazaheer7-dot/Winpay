@@ -1,0 +1,284 @@
+{
+  "entities": {
+    "AppConfig": {
+      "title": "AppConfig",
+      "description": "Global platform configuration, bonus rates, UPI QR settings, reward pool, and compliance gate.",
+      "type": "object",
+      "properties": {
+        "joiningBonusAmount": { "type": "integer", "description": "Default joining bonus in INR credits" },
+        "referralRewardAmount": { "type": "integer", "description": "Default referral reward in INR credits" },
+        "joiningBonusEnabled": { "type": "boolean" },
+        "referralEnabled": { "type": "boolean" },
+        "merchantUpiId": { "type": "string" },
+        "merchantName": { "type": "string" },
+        "upiQrImageBase64": { "type": "string" },
+        "rewardPoolBalance": { "type": "integer" },
+        "realMoneyEnabled": { "type": "boolean" },
+        "businessModelVerified": { "type": "boolean" },
+        "paymentGatewayVerified": { "type": "boolean" },
+        "legalComplianceVerified": { "type": "boolean" },
+        "minWithdrawalAmount": { "type": "integer" },
+        "gatewayProvider": { "type": "string", "enum": ["RAZORPAY", "CASHFREE", "MANUAL_UPI"] },
+        "gatewayBackendUrl": { "type": "string" },
+        "razorpayKeyId": { "type": "string" },
+        "updatedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["joiningBonusAmount", "referralRewardAmount", "joiningBonusEnabled", "referralEnabled", "merchantUpiId", "merchantName", "rewardPoolBalance", "realMoneyEnabled", "businessModelVerified", "paymentGatewayVerified", "legalComplianceVerified", "minWithdrawalAmount", "updatedBy", "updatedAt"]
+    },
+    "AdminSecurity": {
+      "title": "AdminSecurity",
+      "description": "Salted PBKDF2/SHA-256 admin dashboard passcode configuration.",
+      "type": "object",
+      "properties": {
+        "passwordHash": { "type": "string" },
+        "passwordSalt": { "type": "string" },
+        "configuredByUid": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["passwordHash", "passwordSalt", "configuredByUid", "updatedAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Role-based admin authorization entry.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["SUPER_ADMIN", "ADMIN"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "active", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "WINPAY customer profile, separated demo/real wallet balances, verification flags, and payout details.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "customerCode": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "phoneVerified": { "type": "boolean" },
+        "profileCompleted": { "type": "boolean" },
+        "referralCode": { "type": "string" },
+        "referredByCode": { "type": "string" },
+        "joiningBonusClaimed": { "type": "boolean" },
+        "accountStatus": { "type": "string", "enum": ["ACTIVE", "SUSPENDED"] },
+        "demoAvailableBalance": { "type": "integer" },
+        "demoPendingBalance": { "type": "integer" },
+        "demoBonusBalance": { "type": "integer" },
+        "realAvailableBalance": { "type": "integer" },
+        "realPendingBalance": { "type": "integer" },
+        "upiId": { "type": "string" },
+        "bankAccountHolder": { "type": "string" },
+        "bankAccountNumber": { "type": "string" },
+        "bankIfsc": { "type": "string" },
+        "bankName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerCode", "displayName", "email", "phoneNumber", "phoneVerified", "profileCompleted", "referralCode", "referredByCode", "joiningBonusClaimed", "accountStatus", "demoAvailableBalance", "demoPendingBalance", "demoBonusBalance", "realAvailableBalance", "upiId", "bankAccountHolder", "bankAccountNumber", "bankIfsc", "bankName", "createdAt", "updatedAt"]
+    },
+    "ReferralCodeEntry": {
+      "title": "ReferralCodeEntry",
+      "description": "Publicly resolvable referral code to owner mapping without exposing PII.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "ownerUserId": { "type": "string" },
+        "ownerDisplayName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "ownerUserId", "ownerDisplayName", "createdAt"]
+    },
+    "ReferralRecord": {
+      "title": "ReferralRecord",
+      "description": "Referral attribution and admin verification record.",
+      "type": "object",
+      "properties": {
+        "referrerUserId": { "type": "string" },
+        "referrerCode": { "type": "string" },
+        "referredUserId": { "type": "string" },
+        "referredUserName": { "type": "string" },
+        "rewardAmount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["PENDING_VERIFICATION", "APPROVED", "REJECTED"] },
+        "eligibilityNote": { "type": "string" },
+        "balanceMode": { "type": "string", "enum": ["DEMO", "REAL"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["referrerUserId", "referrerCode", "referredUserId", "referredUserName", "rewardAmount", "status", "eligibilityNote", "balanceMode", "createdAt", "updatedAt"]
+    },
+    "OrderRecord": {
+      "title": "OrderRecord",
+      "description": "Customer order package purchase and reward settlement tracking.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userDisplayName": { "type": "string" },
+        "packagePrice": { "type": "integer" },
+        "rewardAmount": { "type": "integer" },
+        "paidFromAvailable": { "type": "integer" },
+        "paidFromBonus": { "type": "integer" },
+        "status": { "type": "string", "enum": ["ACTIVE", "COMPLETED", "CANCELLED"] },
+        "balanceMode": { "type": "string", "enum": ["DEMO", "REAL"] },
+        "backingSource": { "type": "string" },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userDisplayName", "packagePrice", "rewardAmount", "paidFromAvailable", "paidFromBonus", "status", "balanceMode", "backingSource", "adminNote", "createdAt", "updatedAt"]
+    },
+    "DepositRequest": {
+      "title": "DepositRequest",
+      "description": "UPI deposit request requiring server-side UTR verification and admin approval.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userDisplayName": { "type": "string" },
+        "amount": { "type": "integer" },
+        "upiApp": { "type": "string", "enum": ["GPAY", "PHONEPE", "PAYTM", "UPI_QR", "OTHER"] },
+        "merchantUpiId": { "type": "string" },
+        "utrReference": { "type": "string" },
+        "paymentOrderRef": { "type": "string" },
+        "gatewayProvider": { "type": "string", "enum": ["RAZORPAY", "CASHFREE", "MANUAL_UPI"] },
+        "gatewayOrderId": { "type": "string" },
+        "gatewayPaymentId": { "type": "string" },
+        "gatewaySignature": { "type": "string" },
+        "gatewayVerificationStatus": { "type": "string", "enum": ["AWAITING_SERVER_VERIFICATION", "BACKEND_VERIFIED", "VERIFIED", "FAILED"] },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "balanceMode": { "type": "string", "enum": ["DEMO", "REAL"] },
+        "rejectionReason": { "type": "string" },
+        "reviewedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userDisplayName", "amount", "upiApp", "merchantUpiId", "utrReference", "paymentOrderRef", "gatewayVerificationStatus", "status", "balanceMode", "rejectionReason", "reviewedBy", "createdAt", "updatedAt"]
+    },
+    "UtrRegistryEntry": {
+      "title": "UtrRegistryEntry",
+      "description": "Unique UTR registry preventing duplicate deposit transaction references.",
+      "type": "object",
+      "properties": {
+        "utrReference": { "type": "string" },
+        "userId": { "type": "string" },
+        "depositId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["utrReference", "userId", "depositId", "createdAt"]
+    },
+    "WithdrawalRequest": {
+      "title": "WithdrawalRequest",
+      "description": "Customer payout request via UPI or bank transfer.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userDisplayName": { "type": "string" },
+        "amount": { "type": "integer" },
+        "payoutMethod": { "type": "string", "enum": ["UPI", "BANK_TRANSFER"] },
+        "upiId": { "type": "string" },
+        "bankAccountHolder": { "type": "string" },
+        "bankAccountNumber": { "type": "string" },
+        "bankIfsc": { "type": "string" },
+        "bankName": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "payoutReference": { "type": "string" },
+        "gatewayProvider": { "type": "string", "enum": ["RAZORPAY", "CASHFREE", "MANUAL_UPI"] },
+        "gatewayPayoutId": { "type": "string" },
+        "rejectionReason": { "type": "string" },
+        "balanceMode": { "type": "string", "enum": ["DEMO", "REAL"] },
+        "reviewedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userDisplayName", "amount", "payoutMethod", "upiId", "bankAccountHolder", "bankAccountNumber", "bankIfsc", "bankName", "status", "payoutReference", "rejectionReason", "balanceMode", "reviewedBy", "createdAt", "updatedAt"]
+    },
+    "WalletTransaction": {
+      "title": "WalletTransaction",
+      "description": "Immutable wallet transaction ledger item.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["JOINING_BONUS", "REFERRAL_REWARD", "DEPOSIT", "WITHDRAWAL", "ORDER_PURCHASE", "ORDER_REWARD", "REFUND", "ADMIN_ADJUSTMENT"] },
+        "direction": { "type": "string", "enum": ["CREDIT", "DEBIT"] },
+        "amount": { "type": "integer" },
+        "balanceBucket": { "type": "string", "enum": ["DEMO_AVAILABLE", "DEMO_PENDING", "DEMO_BONUS", "REAL_AVAILABLE", "REAL_PENDING"] },
+        "status": { "type": "string", "enum": ["COMPLETED", "PENDING", "REJECTED"] },
+        "referenceId": { "type": "string" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "direction", "amount", "balanceBucket", "status", "referenceId", "description", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable admin audit log entry.",
+      "type": "object",
+      "properties": {
+        "actorUserId": { "type": "string" },
+        "actorEmail": { "type": "string" },
+        "action": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUserId", "actorEmail", "action", "targetType", "targetId", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/app_config/settings": {
+      "schema": { "$ref": "#/entities/AppConfig" },
+      "description": "Singleton platform settings document"
+    },
+    "/app_config/admin_security": {
+      "schema": { "$ref": "#/entities/AdminSecurity" },
+      "description": "Singleton admin password hash document"
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Role-based admin authorization collection"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Customer profiles and wallet balances"
+    },
+    "/referral_codes/{code}": {
+      "schema": { "$ref": "#/entities/ReferralCodeEntry" },
+      "description": "Referral code lookup directory"
+    },
+    "/referrals/{referralId}": {
+      "schema": { "$ref": "#/entities/ReferralRecord" },
+      "description": "Referral attribution records"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderRecord" },
+      "description": "Order package purchases"
+    },
+    "/deposits/{depositId}": {
+      "schema": { "$ref": "#/entities/DepositRequest" },
+      "description": "UPI deposit requests"
+    },
+    "/utr_registry/{utrId}": {
+      "schema": { "$ref": "#/entities/UtrRegistryEntry" },
+      "description": "Unique UTR duplicate prevention registry"
+    },
+    "/withdrawals/{withdrawalId}": {
+      "schema": { "$ref": "#/entities/WithdrawalRequest" },
+      "description": "Withdrawal payout requests"
+    },
+    "/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/WalletTransaction" },
+      "description": "Complete transaction ledger"
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Admin audit trail"
+    }
+  }
+}

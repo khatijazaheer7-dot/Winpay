@@ -1,0 +1,16 @@
+{
+  "name": "winpay-payment-gateway-backend",
+  "version": "1.0.0",
+  "description": "WINPAY secure payment gateway, webhook verification, payout, and PostgreSQL ledger API",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/gateway.test.js"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

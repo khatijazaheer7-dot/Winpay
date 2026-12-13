@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">WINPAY</string>
+    <string name="demo_mode_badge">DEMO SANDBOX MODE • REAL-MONEY DISABLED</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="secure_logout">Secure Logout</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_orders">Orders</string>
+    <string name="nav_wallet">Wallet</string>
+    <string name="nav_refer">Refer &amp; Profile</string>
+    <string name="admin_portal">Admin Portal</string>
+</resources>
